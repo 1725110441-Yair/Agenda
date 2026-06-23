@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="ISO-8859-1">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <title>Lista Contactos</title>
+    </head>
+    <body>
+        <h1>Lista Contactos</h1>
+        <a class="btn btn-primary" href="/insertar_contacto" role="button">Insertar</a> <br><br>
+
+        <table class="table table-striped">
+            <thead>
+                <tr class="table-info">
+                    <th scope="col">#</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Primer Apellido</th>
+                    <th scope="col">Segundo Apellido</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Telefono</th>
+                    <th scope="col">Opciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">1</th>
+                    <td>Dejah</td>
+                    <td>Thoris</td>
+                    <td>Barsoon</td>
+                    <td>dejah@email.com</td>
+                    <td>43215412</td>
+                    <td><a class="btn btn-primary" href="/ver_contacto">Ver</a><a class="btn btn-primary" href="/editar_contacto">Editar</a><a class="btn btn-primary" href="/borrar_contacto">Borrar</a></td>
+                </tr>
+                <tr>
+                    <th scope="row">2</th>
+                    <td>John</td>
+                    <td>Carter</td>
+                    <td>Earth</td>
+                    <td>john@email.com</td>
+                    <td>413213213</td>
+                    <td><a class="btn btn-primary" href="/ver_contacto">Ver</a><a class="btn btn-primary" href="/editar_contacto">Editar</a><a class="btn btn-primary" href="/borrar_contacto">Borrar</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a class="btn btn-primary" href="/">Index</a>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    </body>
+</html>
