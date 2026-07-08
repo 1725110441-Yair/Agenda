@@ -5,29 +5,35 @@ $def with (contacto)
 <form method="POST">
     <div class="mb-3">
         <label for="id_contacto" class="form-label">ID</label>
-        <input type="text" class="form-control" id="id_contacto" value="$contacto['id_contacto']" readonly>
+        <input type="text" class="form-control" id="id_contacto" name="id_contacto" value="$contacto['id_contacto']" readonly>
     </div>
+    
     <div class="mb-3">
         <label for="nombre" class="form-label">Nombre</label>
-        <input type="text" class="form-control" id="nombre" value="$contacto['nombre']">
+        <input type="text" class="form-control" id="nombre" name="nombre" value="$contacto['nombre']">
     </div>
+    
     <div class="mb-3">
         <label for="primer_apellido" class="form-label">Primer Apellido</label>
-        <input type="text" class="form-control" id="primer_apellido" value="$contacto['primer_apellido']">
+        <input type="text" class="form-control" id="primer_apellido" name="primer_apellido" value="$contacto['primer_apellido']">
     </div>
+    
     <div class="mb-3">
         <label for="segundo_apellido" class="form-label">Segundo Apellido</label>
-        <input type="text" class="form-control" id="segundo_apellido" value="$contacto['segundo_apellido']">
+        <input type="text" class="form-control" id="segundo_apellido" name="segundo_apellido" value="$contacto['segundo_apellido']">
     </div>
+    
     <div class="mb-3">
-        <label for="email" class="form-label">Email address</label>
-        <input type="email" class="form-control" id="email" value="$contacto['email']">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" name="email" value="$contacto['email']">
     </div>
+    
     <div class="mb-3">
         <label for="telefono" class="form-label">Teléfono</label>
-        <input type="tel" class="form-control" id="telefono" value="$contacto['telefono']">
+        <input type="tel" class="form-control" id="telefono" name="telefono" value="$contacto['telefono']">
     </div>
+    
     <a class="btn btn-primary" href="/lista_contactos">Regresar</a>
-    <button class="btn btn-primary">Guardar</button>
+    <button class="btn btn-primary" type="submit">Guardar</button>
 </form>
 <br>
