@@ -4,18 +4,35 @@ import sqlite3
 render = web.template.render('views', base='layout')
 
 class BorrarContacto:
-    # Recibimos el id_contacto que viene de la URL
+    def eliminarContacto(self, id_contacto:int)->bool:
+        try:
+            conn = sqlite3.connect('sql/agenda.db')
+            cursor = conn.cursor()
+            query = """
+                DELETE FROM contactos
+                WHERE id_contacto = ?;    
+            """
+            cursor.execute(query, (id_contacto,))
+            conn.commit()
+            return True
+
+        except sqlite3.Error as error:
+            print(f"ERROR borrarContacto 102: {error.args}")
+            return False
+        except Exception as error:
+            print(f"ERROR borrarContacto 103: {error.args}")
+            return False
+        finally:
+            conn.close()
+
     def buscarContacto(self, id_contacto:int):
         try:
-            # Conectamos a la base de datos
             conn = sqlite3.connect('sql/agenda.db')
-            # Esto hace que los resultados se comporten como diccionarios
             cursor = conn.cursor()
 
             query = "SELECT * FROM contactos WHERE id_contacto = ?"
             cursor.execute(query, (id_contacto,))
             
-            # Buscamos al contacto específico
             row = cursor.fetchone()
             contacto = {
                 'id_contacto': row[0],
@@ -30,10 +47,10 @@ class BorrarContacto:
 
             return contacto
         except sqlite3.Error as error:
-            print(f"ERROR editarContactos 100: {error.args}")
+            print(f"ERROR borrarContacto 100: {error.args}")
             return {}
         except Exception as error:
-            print(f"ERROR editarContactos 101: {error.args}")
+            print(f"ERROR borrarContacto 101: {error.args}")
             return {}
         finally:
             conn.close()
@@ -43,3 +60,7 @@ class BorrarContacto:
         contacto = self.buscarContacto(id_contacto)
         return render.borrar_contacto(contacto)
         print(contacto)
+
+    def POST(self, id_contacto):
+        resultado = self.eliminarContacto(id_contacto)
+        return resultado
